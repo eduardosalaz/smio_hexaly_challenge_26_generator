@@ -1,0 +1,48 @@
+# Demonstration FULL_MATRIX configs using the Haversine mock OSRM client
+# (scripts/mock_osrm.py). Distances are NOT real Monterrey road distances —
+# they're scaled great-circle estimates with a small asymmetric perturbation.
+#
+# For real large-scale FULL_MATRIX instances, use a real OSRM container per
+# the README "Producing FULL_MATRIX instances" section (this is how the
+# organizers produce the large official instances).
+#
+# Polygons: tests/fixtures/zmm/toy.geojson — a small hand-crafted fixture
+# covering a subset of ZMM. Realistic but not comprehensive.
+
+generator_version: "0.1.0"
+
+instances:
+  # ~500 customers, ~30 sec to generate, ~2 MB output.
+  - name: demo_large_n500
+    n: 500
+    m: 15
+    vehicle_capacity: 80
+    route_fixed_cost: 20.0
+    rho_depot_target: 0.50
+    rho_vehicle_target: 0.55
+    distance_format: FULL_MATRIX
+    polygons_path: tests/fixtures/zmm/toy.geojson
+    osm_extract: "2026-04-21"
+    demand: uniform
+    demand_range: [1, 20]
+    opening_cost_range: [800.0, 3000.0]
+    seed: 4001
+    capacity_load_balanced: true
+
+  # ~1500 customers: SPEC §4.1 "large" lower end. ~3 min to generate,
+  # ~20 MB output (FULL_MATRIX dominates file size).
+  - name: demo_large_n1500
+    n: 1500
+    m: 30
+    vehicle_capacity: 100
+    route_fixed_cost: 25.0
+    rho_depot_target: 0.50
+    rho_vehicle_target: 0.55
+    distance_format: FULL_MATRIX
+    polygons_path: tests/fixtures/zmm/toy.geojson
+    osm_extract: "2026-04-21"
+    demand: uniform
+    demand_range: [1, 25]
+    opening_cost_range: [1000.0, 4000.0]
+    seed: 4002
+    capacity_load_balanced: true

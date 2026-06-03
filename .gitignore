@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+wheels/
+*.egg-info/
+*.egg
+.eggs/
+
+# Virtual envs
+.venv/
+venv/
+env/
+ENV/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# Mypy / Ruff
+.mypy_cache/
+.ruff_cache/
+
+# Generated instance artifacts (populated by the generator)
+instances/official/
+instances/demo/
+
+# OSRM extracts (large binary, not checked in)
+*.osrm
+*.osrm.*
+*.osm.pbf
+
+.claude/
+CLAUDE.md

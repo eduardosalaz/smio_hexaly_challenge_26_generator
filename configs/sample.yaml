@@ -1,0 +1,47 @@
+# Sample generator config — not the official 2026 design matrix.
+# Used by milestone 4/5 smoke tests and by developers experimenting with the
+# generator.
+#
+# All three entries use rho = 0.20 so that the nearest-depot + First-Fit
+# Decreasing screen (SPEC §5.4) reliably passes under uniform depot
+# placement for any reasonable seed offset. Uniform placement concentrates customers onto geographically
+# central depots, so tighter rho requires better placement strategies
+# (grid/cluster-colocated). The public mock set (configs/mock-2026.yaml)
+# includes moderate / tight / asymmetric entries that use those richer
+# spatial axes; this file stays loose on purpose as a minimal smoke test.
+
+generator_version: "0.1.0"
+
+instances:
+  - name: sample_small_loose
+    n: 200
+    m: 10
+    vehicle_capacity: 50
+    route_fixed_cost: 10.0
+    rho_depot_target: 0.20
+    rho_vehicle_target: 0.20
+    demand_range: [1, 20]
+    opening_cost_range: [200.0, 1000.0]
+    seed: 101
+
+  - name: sample_small_looser
+    n: 300
+    m: 12
+    vehicle_capacity: 60
+    route_fixed_cost: 15.0
+    rho_depot_target: 0.20
+    rho_vehicle_target: 0.20
+    demand_range: [1, 20]
+    opening_cost_range: [300.0, 1200.0]
+    seed: 102
+
+  - name: sample_medium_loose
+    n: 600
+    m: 20
+    vehicle_capacity: 80
+    route_fixed_cost: 20.0
+    rho_depot_target: 0.20
+    rho_vehicle_target: 0.20
+    demand_range: [1, 25]
+    opening_cost_range: [500.0, 1500.0]
+    seed: 103

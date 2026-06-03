@@ -1,0 +1,9 @@
+# instance=tiny_coords
+COST : 2446.4000
+DEPOTS_OPENED : 2
+ROUTES : 2
+DEPOT 1
+ROUTE : 3 4 5
+DEPOT 2
+ROUTE : 6 7
+EOF

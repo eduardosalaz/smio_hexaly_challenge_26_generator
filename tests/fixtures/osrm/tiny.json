@@ -1,0 +1,18 @@
+{
+  "code": "Ok",
+  "distances": [
+    [0, 1234.5, 987.6],
+    [1200.3, 0, 540.1],
+    [980.7, 530.8, 0]
+  ],
+  "sources": [
+    {"hint": "mock", "distance": 0.0, "name": "source 0", "location": [-100.3, 25.6]},
+    {"hint": "mock", "distance": 0.0, "name": "source 1", "location": [-100.4, 25.7]},
+    {"hint": "mock", "distance": 0.0, "name": "source 2", "location": [-100.5, 25.8]}
+  ],
+  "destinations": [
+    {"hint": "mock", "distance": 0.0, "name": "destination 0", "location": [-100.3, 25.6]},
+    {"hint": "mock", "distance": 0.0, "name": "destination 1", "location": [-100.4, 25.7]},
+    {"hint": "mock", "distance": 0.0, "name": "destination 2", "location": [-100.5, 25.8]}
+  ]
+}

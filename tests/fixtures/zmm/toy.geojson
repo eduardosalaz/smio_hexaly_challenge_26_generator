@@ -1,0 +1,119 @@
+{
+  "type": "FeatureCollection",
+  "name": "zmm_toy",
+  "description": "Hand-crafted ZMM polygon fixture for smio-clrp tests. Seven rectangular polygons roughly placed in real Monterrey-area coordinates (WGS84, lon/lat) and tagged with landuse values matching SPEC §5.2.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"landuse": "residential", "name": "Monterrey Centro"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-100.325, 25.665],
+          [-100.305, 25.665],
+          [-100.305, 25.685],
+          [-100.325, 25.685],
+          [-100.325, 25.665]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"landuse": "residential", "name": "San Nicolas"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-100.305, 25.730],
+          [-100.280, 25.730],
+          [-100.280, 25.755],
+          [-100.305, 25.755],
+          [-100.305, 25.730]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"landuse": "residential", "name": "Escobedo"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-100.315, 25.800],
+          [-100.290, 25.800],
+          [-100.290, 25.825],
+          [-100.315, 25.825],
+          [-100.315, 25.800]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"landuse": "commercial", "name": "Monterrey Downtown"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-100.320, 25.670],
+          [-100.310, 25.670],
+          [-100.310, 25.680],
+          [-100.320, 25.680],
+          [-100.320, 25.670]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"landuse": "commercial", "name": "San Pedro"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-100.410, 25.660],
+          [-100.390, 25.660],
+          [-100.390, 25.680],
+          [-100.410, 25.680],
+          [-100.410, 25.660]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"landuse": "industrial", "name": "Apodaca corridor"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-100.200, 25.760],
+          [-100.160, 25.760],
+          [-100.160, 25.790],
+          [-100.200, 25.790],
+          [-100.200, 25.760]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"landuse": "industrial", "name": "Garcia industrial"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-100.590, 25.790],
+          [-100.570, 25.790],
+          [-100.570, 25.810],
+          [-100.590, 25.810],
+          [-100.590, 25.790]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"landuse": "forest", "name": "Cerro de la Silla (should be ignored)"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-100.280, 25.620],
+          [-100.260, 25.620],
+          [-100.260, 25.640],
+          [-100.280, 25.640],
+          [-100.280, 25.620]
+        ]]
+      }
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+# SMIO-Hexaly Location Routing Challenge 2026 — public MOCK instance set.
+#
+# These are NOT the official competition instances. They exist so teams can
+# develop and tune solvers against representative instances before the
+# official set is released. The official 30-instance design matrix is kept
+# private by the organizers (SPEC §4.4).
+#
+# Coverage mirrors the official structural variety (SPEC §4.2/§4.3) so the
+# mocks "feel" like the real thing, but every entry uses a fresh seed in a
+# disjoint 7000-range and different (n, m, costs), so nothing here reveals an
+# official instance.
+#
+# COORDS only (small + medium scales). The large FULL_MATRIX/ZMM regime needs
+# a live OSRM container; see configs/sample-zmm.yaml and the README for that
+# pipeline. All entries below generate in seconds with no external services.
+#
+# rho_*_target are generator tuning knobs, not achieved values: the
+# load-balanced capacity sampler's per-depot integer ceilings drag achieved
+# rho a few percent below target, which is why the "tight"
+# and "asymmetric" entries set targets in the 0.87-0.98 band.
+
+generator_version: "0.1.0"
+
+instances:
+
+  # ===================== SMALL (COORDS) =====================
+
+  - name: mock_small_loose
+    n: 220
+    m: 11
+    vehicle_capacity: 50
+    route_fixed_cost: 12.0
+    rho_depot_target: 0.40
+    rho_vehicle_target: 0.40
+    spatial: uniform
+    depot_positioning: random
+    demand: uniform
+    demand_range: [1, 20]
+    opening_cost_range: [200.0, 1000.0]
+    seed: 7001
+
+  - name: mock_small_loose_clustered
+    n: 240
+    m: 12
+    vehicle_capacity: 55
+    route_fixed_cost: 14.0
+    rho_depot_target: 0.45
+    rho_vehicle_target: 0.45
+    spatial: clustered
+    depot_positioning: grid
+    demand: bimodal
+    num_clusters: 5
+    demand_range: [1, 50]
+    opening_cost_range: [300.0, 1200.0]
+    seed: 7002
+    capacity_load_balanced: true
+
+  - name: mock_small_moderate
+    n: 320
+    m: 14
+    vehicle_capacity: 50
+    route_fixed_cost: 22.0
+    rho_depot_target: 0.66
+    rho_vehicle_target: 0.73
+    spatial: uniform
+    depot_positioning: grid
+    demand: uniform
+    demand_range: [1, 20]
+    opening_cost_range: [400.0, 1500.0]
+    seed: 7003
+    capacity_load_balanced: true
+
+  - name: mock_small_tight
+    n: 360
+    m: 15
+    vehicle_capacity: 55
+    route_fixed_cost: 26.0
+    rho_depot_target: 0.87
+    rho_vehicle_target: 0.97
+    spatial: uniform
+    depot_positioning: grid
+    demand: uniform
+    demand_range: [1, 20]
+    opening_cost_range: [500.0, 1500.0]
+    seed: 7004
+    capacity_load_balanced: true
+
+  - name: mock_small_asym_depot_binding
+    n: 300
+    m: 12
+    vehicle_capacity: 50
+    route_fixed_cost: 20.0
+    rho_depot_target: 0.90
+    rho_vehicle_target: 0.40
+    spatial: uniform
+    depot_positioning: grid
+    demand: uniform
+    demand_range: [1, 20]
+    opening_cost_range: [400.0, 1500.0]
+    seed: 7005
+    capacity_load_balanced: true
+
+  - name: mock_small_asym_vehicle_binding
+    n: 340
+    m: 14
+    vehicle_capacity: 50
+    route_fixed_cost: 24.0
+    rho_depot_target: 0.40
+    rho_vehicle_target: 0.98
+    spatial: uniform
+    depot_positioning: grid
+    demand: uniform
+    demand_range: [1, 20]
+    opening_cost_range: [400.0, 1500.0]
+    seed: 7006
+    capacity_load_balanced: true
+
+  # A harder, non-uniform instance: clustered customers, varied opening
+  # costs, and a low route cost, so the location and routing decisions pull
+  # against each other (SPEC §4.2). Provided so teams have a less forgiving
+  # case to test against. It is not gap-verified and is NOT one of the
+  # official instances.
+  - name: mock_small_consolidation
+    n: 90
+    m: 5
+    vehicle_capacity: 40
+    route_fixed_cost: 5.0
+    rho_depot_target: 0.45
+    rho_vehicle_target: 0.50
+    spatial: clustered
+    depot_positioning: peripheral
+    demand: bimodal
+    bimodal_light_pct: 0.7
+    bimodal_light_low: 1
+    bimodal_light_high: 4
+    bimodal_heavy_low: 8
+    bimodal_heavy_high: 15
+    num_clusters: 3
+    demand_range: [1, 15]
+    opening_cost_range: [100.0, 3000.0]
+    seed: 7015
+
+  # ===================== MEDIUM (COORDS) =====================
+
+  - name: mock_medium_loose
+    n: 640
+    m: 21
+    vehicle_capacity: 65
+    route_fixed_cost: 16.0
+    rho_depot_target: 0.42
+    rho_vehicle_target: 0.42
+    spatial: uniform
+    depot_positioning: random
+    demand: uniform
+    demand_range: [1, 20]
+    opening_cost_range: [400.0, 1500.0]
+    seed: 7008
+    capacity_load_balanced: true
+
+  - name: mock_medium_moderate
+    n: 820
+    m: 26
+    vehicle_capacity: 70
+    route_fixed_cost: 26.0
+    rho_depot_target: 0.66
+    rho_vehicle_target: 0.73
+    spatial: uniform
+    depot_positioning: grid
+    demand: uniform
+    demand_range: [1, 20]
+    opening_cost_range: [600.0, 2000.0]
+    seed: 7009
+    capacity_load_balanced: true
+
+  - name: mock_medium_tight
+    n: 900
+    m: 28
+    vehicle_capacity: 75
+    route_fixed_cost: 30.0
+    rho_depot_target: 0.88
+    rho_vehicle_target: 0.97
+    spatial: clustered
+    depot_positioning: co_located
+    demand: uniform
+    num_clusters: 8
+    demand_range: [1, 20]
+    opening_cost_range: [700.0, 2000.0]
+    seed: 7010
+    capacity_load_balanced: true

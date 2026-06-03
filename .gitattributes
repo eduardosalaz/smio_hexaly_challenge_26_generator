@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+*.pdf binary
+*.osrm binary
+*.osrm.* binary
+*.osm.pbf binary

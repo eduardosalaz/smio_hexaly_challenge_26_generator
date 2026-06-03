@@ -1,0 +1,64 @@
+# Public sample FULL_MATRIX instances using REAL OSRM road distances.
+#
+# Purpose: give participants 2-3 small ZMM instances to develop/test
+# their solvers on. Distances come from the same kind of OSRM container
+# the organizers use, so behavior matches (asymmetry, occasional
+# triangle-inequality violations, real Monterrey road topology).
+#
+# These seeds live in a dedicated range, deliberately disjoint from the
+# private official set, so participants can't accidentally re-derive an
+# official instance from these samples.
+
+generator_version: "0.1.0"
+
+instances:
+  # Smallest sample — fast to generate (~30 s with OSRM), small file (~3 MB).
+  - name: sample_zmm_small
+    n: 300
+    m: 8
+    vehicle_capacity: 80
+    route_fixed_cost: 15.0
+    rho_depot_target: 0.40
+    rho_vehicle_target: 0.40
+    distance_format: FULL_MATRIX
+    polygons_path: data/zmm-landuse.geojson
+    osm_extract: "2026-04-20"
+    demand: uniform
+    demand_range: [1, 25]
+    opening_cost_range: [600.0, 2000.0]
+    seed: 9001
+    capacity_load_balanced: true
+
+  # Medium sample (~1 min, ~7 MB).
+  - name: sample_zmm_medium
+    n: 500
+    m: 12
+    vehicle_capacity: 90
+    route_fixed_cost: 18.0
+    rho_depot_target: 0.45
+    rho_vehicle_target: 0.45
+    distance_format: FULL_MATRIX
+    polygons_path: data/zmm-landuse.geojson
+    osm_extract: "2026-04-20"
+    demand: uniform
+    demand_range: [1, 25]
+    opening_cost_range: [800.0, 2500.0]
+    seed: 9002
+    capacity_load_balanced: true
+
+  # Moderate-rho sample, slightly larger (~2 min, ~16 MB).
+  - name: sample_zmm_moderate
+    n: 800
+    m: 18
+    vehicle_capacity: 100
+    route_fixed_cost: 22.0
+    rho_depot_target: 0.55
+    rho_vehicle_target: 0.60
+    distance_format: FULL_MATRIX
+    polygons_path: data/zmm-landuse.geojson
+    osm_extract: "2026-04-20"
+    demand: uniform
+    demand_range: [1, 25]
+    opening_cost_range: [1000.0, 3000.0]
+    seed: 9003
+    capacity_load_balanced: true

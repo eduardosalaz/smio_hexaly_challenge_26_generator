@@ -1,0 +1,7 @@
+# instance=tiny_full_matrix
+COST : 2355.0000
+DEPOTS_OPENED : 1
+ROUTES : 1
+DEPOT 1
+ROUTE : 3 4 5
+EOF
