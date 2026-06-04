@@ -108,9 +108,7 @@ def parse_instance(instance_path: Path | str) -> _ParsedInstance:
     return _parse_instance(Path(instance_path))
 
 
-def verify_solution(
-    instance: _ParsedInstance, solution_path: Path | str
-) -> VerificationResult:
+def verify_solution(instance: _ParsedInstance, solution_path: Path | str) -> VerificationResult:
     """Verify a solution against an already-parsed instance (see :func:`parse_instance`)."""
     errors: list[str] = []
 
