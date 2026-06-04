@@ -1,8 +1,9 @@
 """Solution verifier for the SMIO-Hexaly CLRP Challenge 2026.
 
-Stdlib only. Does not import from :mod:`smio_clrp`; the instance and
-solution parsers are reimplemented here to respect the package-boundary rule
-in SPEC.md §6.1.
+Depends only on numpy (for fast distance-matrix parsing) and the stdlib. Does
+not import from :mod:`smio_clrp`; the instance and solution parsers are
+reimplemented here to respect the package-boundary rule in CLAUDE.md and
+SPEC.md §6.1.
 
 Check order follows SPEC.md §3.2 exactly. Errors accumulate across checks
 rather than short-circuiting, so a single verification run reports every
@@ -17,10 +18,14 @@ from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
 
+import numpy as np
+
 __all__ = [
     "COST_TOLERANCE",
     "VerificationResult",
+    "parse_instance",
     "verify",
+    "verify_solution",
 ]
 
 COST_TOLERANCE: float = 1e-4
@@ -70,7 +75,7 @@ class _ParsedInstance:
     depot_capacities: tuple[int, ...]
     depot_max_vehicles: tuple[int, ...]
     demands: tuple[int, ...]
-    distance_matrix: tuple[tuple[float, ...], ...] | None
+    distance_matrix: np.ndarray | None  # (m+n)x(m+n) float64; FULL_MATRIX only
 
 
 @dataclass(frozen=True)
@@ -91,16 +96,23 @@ class _ParsedSolution:
 # ---------------------------------------------------------------------------
 
 
-def verify(instance_path: Path | str, solution_path: Path | str) -> VerificationResult:
-    errors: list[str] = []
+def parse_instance(instance_path: Path | str) -> _ParsedInstance:
+    """Parse an instance once into a reusable object.
 
-    try:
-        instance = _parse_instance(Path(instance_path))
-    except (OSError, ValueError) as exc:
-        errors.append(f"instance parse error: {exc}")
-        return VerificationResult(
-            feasible=False, reported_cost=None, recomputed_cost=0.0, errors=errors
-        )
+    The distance-matrix parse dominates verification time on large FULL_MATRIX
+    instances, so a caller that verifies many solutions against the same
+    instance should parse once and cache the result, then call
+    :func:`verify_solution` per submission. The returned object is opaque and
+    immutable; treat it as a handle.
+    """
+    return _parse_instance(Path(instance_path))
+
+
+def verify_solution(
+    instance: _ParsedInstance, solution_path: Path | str
+) -> VerificationResult:
+    """Verify a solution against an already-parsed instance (see :func:`parse_instance`)."""
+    errors: list[str] = []
 
     try:
         solution = _parse_solution(Path(solution_path))
@@ -135,6 +147,25 @@ def verify(instance_path: Path | str, solution_path: Path | str) -> Verification
         recomputed_cost=recomputed_cost,
         errors=errors,
     )
+
+
+def verify(instance_path: Path | str, solution_path: Path | str) -> VerificationResult:
+    """Parse the instance and verify the solution in one call.
+
+    Convenience wrapper over :func:`parse_instance` + :func:`verify_solution`.
+    Callers verifying many solutions against the same instance should use those
+    two directly and cache the parsed instance.
+    """
+    try:
+        instance = parse_instance(instance_path)
+    except (OSError, ValueError) as exc:
+        return VerificationResult(
+            feasible=False,
+            reported_cost=None,
+            recomputed_cost=0.0,
+            errors=[f"instance parse error: {exc}"],
+        )
+    return verify_solution(instance, solution_path)
 
 
 # ---------------------------------------------------------------------------
@@ -257,13 +288,20 @@ def _parse_instance(path: Path) -> _ParsedInstance:
         coords_list.append((float(parts[1]), float(parts[2])))
         demands_list.append(int(parts[3]))
 
-    distance_matrix: tuple[tuple[float, ...], ...] | None = None
+    distance_matrix: np.ndarray | None = None
     ln_no, line = _next_nonblank(it, "expected DISTANCE_SECTION or EOF")
     if distance_format == "FULL_MATRIX":
         if line != "DISTANCE_SECTION":
             raise ValueError(f"line {ln_no}: FULL_MATRIX requires DISTANCE_SECTION, got {line!r}")
         total = m + n
-        matrix_rows: list[tuple[float, ...]] = []
+        # Parse the (m+n)x(m+n) matrix into a contiguous float64 ndarray. numpy
+        # converts each row's string fields in C — orders of magnitude faster
+        # than a per-entry Python float() over millions of cells, and far more
+        # compact in memory (one float64 array vs. tuple-of-tuples of boxed
+        # Python floats), which is what makes a parsed instance cheap to cache.
+        # The stored values are the identical IEEE-754 doubles float() produces,
+        # so recomputed costs are unchanged.
+        matrix = np.empty((total, total), dtype=np.float64)
         for row in range(total):
             ln_no, line = _next_nonblank(it, f"expected {total} matrix rows")
             parts = line.split()
@@ -271,8 +309,13 @@ def _parse_instance(path: Path) -> _ParsedInstance:
                 raise ValueError(
                     f"line {ln_no}: distance row {row} needs {total} values, got {len(parts)}"
                 )
-            matrix_rows.append(tuple(float(p) for p in parts))
-        distance_matrix = tuple(matrix_rows)
+            try:
+                matrix[row] = parts  # numpy str->float64; raises ValueError on non-numeric
+            except ValueError as exc:
+                raise ValueError(
+                    f"line {ln_no}: distance row {row} has a non-numeric value ({exc})"
+                ) from exc
+        distance_matrix = matrix
         ln_no, line = _next_nonblank(it, "expected EOF after DISTANCE_SECTION")
         if line != "EOF":
             raise ValueError(f"line {ln_no}: expected EOF, got {line!r}")
@@ -517,7 +560,7 @@ def _edge_cost(instance: _ParsedInstance, a: int, b: int) -> float:
         return 0.0
     if instance.distance_format == "FULL_MATRIX":
         assert instance.distance_matrix is not None
-        return instance.distance_matrix[a][b]
+        return float(instance.distance_matrix[a, b])
     ax, ay = instance.coords[a]
     bx, by = instance.coords[b]
     dx = ax - bx

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "smio-clrp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Instance generator and solution verifier for the SMIO-Hexaly CLRP Challenge 2026."
 readme = "README.md"
 requires-python = ">=3.11"
